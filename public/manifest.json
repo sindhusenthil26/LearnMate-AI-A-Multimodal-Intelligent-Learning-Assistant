@@ -1,0 +1,17 @@
+{
+  "name": "LearnMate AI",
+  "short_name": "LearnMate",
+  "description": "Multilingual AI tutor with voice conversation, notes analysis, and smart quizzes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F0F0F",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3449/3449692.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

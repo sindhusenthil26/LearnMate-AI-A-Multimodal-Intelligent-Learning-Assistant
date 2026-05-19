@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "User account and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "language": { "type": "string" },
+        "voiceReply": { "type": "boolean" },
+        "autoListen": { "type": "boolean" },
+        "learningMode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "chatMessage": {
+      "title": "Chat Message",
+      "description": "A message in a chat session",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "timestamp"]
+    },
+    "note": {
+      "title": "Learning Note",
+      "description": "Uploaded student notes and analysis",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "analysis": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "createdAt"]
+    },
+    "quiz": {
+      "title": "Quiz",
+      "description": "Generated quiz and scores",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "questions": { "type": "array" },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "User profiles and settings"
+    },
+    "history/{historyId}": {
+      "schema": "object",
+      "description": "Historical interactions (chats, uploads, quizzes) for all users"
+    }
+  }
+}

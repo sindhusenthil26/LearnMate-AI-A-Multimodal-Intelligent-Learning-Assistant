@@ -1,0 +1,6 @@
+{
+  "name": "LearnMate AI",
+  "description": "Multilingual AI tutor with continuous voice conversation, notes analysis, and smart quizzes.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

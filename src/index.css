@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bento-bg: #0A0A0A;
+  --color-bento-card: #111111;
+  --color-bento-border: rgba(255, 255, 255, 0.08);
+  --color-bento-accent: #3B82F6;
+}
+
+@layer base {
+  body {
+    @apply bg-bento-bg text-white font-sans;
+  }
+  
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply bg-bento-card border border-bento-border rounded-[24px] overflow-hidden relative transition-all duration-300;
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .status-pulse {
+    @apply w-2 h-2 bg-emerald-500 rounded-full;
+    box-shadow: 0 0 12px theme('colors.emerald.500');
+  }
+
+  .nova-wave {
+    @apply flex items-center justify-center gap-1.5 h-16;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+
+  .wave-bar {
+    @apply w-1 rounded-full bg-linear-to-t from-blue-600 to-blue-400;
+  }
+}
+
+.markdown-body {
+  @apply text-slate-300;
+}
+
+.markdown-body p {
+  @apply mb-4 leading-relaxed;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-bold mt-6 mb-4 text-white border-none;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply pl-6 mb-4 list-disc;
+}
+
+.markdown-body li {
+  @apply mb-1;
+}
+
+.markdown-body code {
+  @apply bg-white/10 px-1.5 py-0.5 rounded text-blue-400 font-mono text-[0.9em];
+}
+
+.markdown-body pre {
+  @apply bg-black/50 text-slate-200 p-4 rounded-xl overflow-x-auto mb-4 text-xs border border-white/5;
+}
+
+.mermaid svg {
+  @apply max-w-full h-auto mx-auto;
+  background: transparent !important;
+}
+
+.mermaid .node rect, .mermaid .node circle, .mermaid .node polygon {
+  @apply fill-blue-600/20 stroke-blue-500/50;
+  fill: rgba(37, 99, 235, 0.2) !important;
+  stroke: rgba(59, 130, 246, 0.5) !important;
+}
+
+.mermaid .label {
+  color: white !important;
+}
+
+.mermaid .edgePath .path {
+  stroke: rgba(59, 130, 246, 0.4) !important;
+}
+
+.mermaid .marker {
+  fill: rgba(59, 130, 246, 0.4) !important;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
